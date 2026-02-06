@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Be My Valentine 💕</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Comic Sans MS", "Poppins", cursive;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffb6c1, #ffe4e9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 30px 25px;
+      border-radius: 25px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      width: 90%;
+      max-width: 420px;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      color: #e63946;
+      margin-bottom: 25px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 140px;
+    }
+
+    button {
+      font-size: 1.1rem;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+      box-shadow: 0 8px 15px rgba(255, 77, 109, 0.4);
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.08);
+    }
+
+    #noBtn {
+      background: #adb5bd;
+      color: white;
+      position: absolute;
+      left: 50%;
+      top: 70px;
+      transform: translateX(-50%);
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -10px;
+      color: rgba(255, 255, 255, 0.85);
+      animation: floatUp 6s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.6); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.4); opacity: 0; }
+    }
+
+    @keyframes emojiFall {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(110vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>👑 Princess Kyra Garcia,<br>Will You Be My Valentine? 💖</h1>
+
+    <div class="buttons">
+      <button id="yesBtn" onclick="sayYes()">Yes 💕</button>
+      <button id="noBtn">No 💔</button>
+    </div>
+  </div>
+
+  <!-- Sounds -->
+  <!-- YAYYY voice -->
+  <audio id="yaySound" preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/23/audio_1c5baf0f84.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Confetti pop -->
+  <audio id="popSound" preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2f4b7c4d9e.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const container = document.querySelector(".container");
+
+    function moveNoButton() {
+      const containerRect = container.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+      const padding = 10;
+
+      const maxX = containerRect.width - btnRect.width - padding;
+      const maxY = containerRect.height - btnRect.height - padding;
+
+      noBtn.style.left = Math.random() * maxX + "px";
+      noBtn.style.top = Math.random() * maxY + "px";
+      noBtn.style.transform = "none";
+    }
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    function sayYes() {
+      // Play sounds
+      document.getElementById("yaySound").play();
+      document.getElementById("popSound").play();
+
+      document.body.innerHTML = `
+        <div id="celebration" style="
+          height: 100vh;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          background: linear-gradient(135deg, #ff758f, #ffd6e0);
+          color: white;
+          text-align: center;
+          padding: 30px;
+          overflow: hidden;
+        ">
+          <h1 style="font-size: 2.4rem;">WOOHOO 💕🎉</h1>
+          <p style="font-size: 1.4rem; max-width: 500px;">
+            I am the luckiest guy in the world!<br><br>
+            <strong>Kyra Garcia is my Valentine!</strong><br><br>
+            I love you! ❤️
+          </p>
+        </div>
+      `;
+
+      startEmojiRain();
+    }
+
+    function startEmojiRain() {
+      const emojis = ["💖", "💕", "💘", "❤️", "🌹", "👑", "🎉"];
+      const celebration = document.getElementById("celebration");
+
+      setInterval(() => {
+        const emoji = document.createElement("div");
+        emoji.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+        emoji.style.position = "fixed";
+        emoji.style.top = "-30px";
+        emoji.style.left = Math.random() * 100 + "vw";
+        emoji.style.fontSize = Math.random() * 20 + 24 + "px";
+        emoji.style.animation = "emojiFall 4s linear forwards";
+        emoji.style.pointerEvents = "none";
+        celebration.appendChild(emoji);
+        setTimeout(() => emoji.remove(), 4000);
+      }, 150);
+    }
+
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 16 + "px";
+      heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }, 350);
+  </script>
+
+</body>
+</html>
